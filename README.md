@@ -109,6 +109,15 @@ Changing `HASHIDS_SALT` later makes previously generated codes undecodable.
    ./mvnw spring-boot:run
 ```
 
+## Tests
+
+```bash
+./mvnw test
+```
+
+- `UrlServiceTest`: unit tests with Mockito (cache hit/miss, invalid code, not found, Redis-down fallback).
+- `UrlControllerTest`: MockMvc tests for the HTTP layer (201, 302 + `Location`, 400, 404).
+
 ## Roadmap
 - [x] Entity, repository, service layer
 - [x] Exception handling (400 / 404)
