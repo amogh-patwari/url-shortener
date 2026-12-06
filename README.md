@@ -117,9 +117,8 @@ Changing `HASHIDS_SALT` later makes previously generated codes undecodable.
 - [x] Redis caching with Postgres fallback
 - [x] Rate limiting (Bucket4j)
 - [x] Dockerize app + Postgres + Redis with Docker Compose
-- [ ] Async click analytics
-- [ ] Tests (JUnit, Mockito, Testcontainers)
-- [ ] CI with GitHub Actions
+- [x] Tests (JUnit, Mockito, Testcontainers)
+
 
 
 ##Request Path
