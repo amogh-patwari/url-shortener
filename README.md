@@ -4,7 +4,7 @@ A backend service that turns long URLs into short, non-guessable codes and redir
 
 ## Features
 
-- Shorten any URL into a scrambled, non-enumerable code (Hashids)
+- Shorten any URL into a scrambled, non-sequential code (Hashids)
 - Fast redirects with Redis cache-aside, falling back to Postgres
 - Per-client rate limiting (Bucket4j)
 - One-command setup with Docker Compose
@@ -46,7 +46,7 @@ A backend service that turns long URLs into short, non-guessable codes and redir
 
 ## Design decisions
 
-- **Hashids over plain Base62(id):** my first version (`Base62Encoder.java`, kept in the repo but unused) encoded the raw id, producing sequential, guessable codes that allowed enumeration of every stored URL. Hashids fixes this.
+- **Hashids over plain Base62(id):** my first version (`Base62Encoder.java`, kept in the repo but unused) encoded the raw id, producing sequential that allowed enumeration of every stored URL.Hashids prevents casual sequential scraping, though a CSPRNG/random token.
 - **Code derived, never stored:** the short code is computed from the row id, so `shorten()` is a single insert and the code can't drift out of sync with the id.
 - **302 instead of 301:** browsers re-request on every click, so each visit reaches the server, which keeps click analytics possible later.
 - **New code per request:** shortening the same URL twice creates two independent links, which keeps per-link analytics separate.
@@ -131,4 +131,4 @@ Stop and delete data: `docker compose down -v`.
 ## Known limitations
 
 - **Rate limiting is single-instance:** buckets live in memory per instance and are never evicted, and clients are identified by `getRemoteAddr()` (behind a proxy, use `X-Forwarded-For`). A multi-instance setup would keep buckets in Redis.
-- **No input validation yet:** the service accepts any string as a URL.
+- **Basic URL validation only:** checks URL format in the service layer, but does not yet enforce strict scheme allowlisting (e.g., `http`/`https` only) or reachability checks.
